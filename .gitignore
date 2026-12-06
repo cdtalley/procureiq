@@ -14,3 +14,21 @@ data/exports/
 *.duckdb
 *.duckdb.wal
 pgdata/
+
+# Secrets and local env
+.env.*
+!.env.example
+*.pem
+*.key
+# Python
+venv/
+*.egg-info/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+# Local data dumps
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
