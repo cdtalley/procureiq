@@ -4,7 +4,7 @@
 
 Published repo: [github.com/cdtalley/procureiq](https://github.com/cdtalley/procureiq)
 
-Built for the **Procurement Analytics, Data Infrastructure & Data Products Manager** profile: hands-on builder with a product mindset — cubes, leakage/TCO/PVM, finance-aligned narratives, offshore-ready ETL contracts, and an AI-ready semantic foundation.
+Covers spend cubes, price leakage, total cost of ownership (TCO), price-volume-mix (PVM) analysis, finance-aligned reporting, offshore-ready ETL contracts, and an AI-ready semantic layer. All data is synthetic.
 
 ```
 Synthetic ERP extracts
@@ -19,7 +19,7 @@ Synthetic ERP extracts
 
 ---
 
-## Why ProcureIQ (not a notebook dump)
+## What ProcureIQ implements
 
 | Capability | Implementation |
 |---|---|
@@ -86,7 +86,7 @@ semantic/            SQL views (the BI ↔ AI contract) + apply helper
 agent/               LangGraph / deterministic NL→SQL over semantic views
 dashboard/           Streamlit product UI
 docker-compose.yml   Postgres + API + dashboard
-docs/                Architecture & interview narrative
+docs/                Architecture and design narrative
 ```
 
 ---
