@@ -1,24 +1,8 @@
 from __future__ import annotations
 
 import pytest
-from sqlalchemy import create_engine, text
-from sqlalchemy.orm import sessionmaker
 
-from agent.graph import ask, resolve_intent
-from api.db import Base
-from api.models import DimCategory, DimContract, DimSupplier, FactSpend
-from semantic.apply_views import apply_semantic_views
-
-
-@pytest.fixture()
-def session():
-    engine = create_engine("sqlite+pysqlite:///:memory:")
-    # Skip full PG views on SQLite — unit-test intent router only when no PG
-    TestingSession = sessionmaker(bind=engine)
-    Base.metadata.create_all(bind=engine)
-    s = TestingSession()
-    yield s
-    s.close()
+from agent.graph import resolve_intent
 
 
 def test_intent_leakage():
