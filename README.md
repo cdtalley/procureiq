@@ -1,5 +1,28 @@
 # ProcureIQ
 
+## In plain language
+
+This is a procurement-analytics layout: spend views, a check that questions stay on those views, and a router for a few intents. The tests check the router and the guard that blocks raw fact tables. They do not report savings.
+
+Who it is for: reviewers of Drake Talley's analytics-engineering structure.
+
+How it works:
+
+1. Spend facts would land in a warehouse.
+2. Semantic views are the only tables the agent may read.
+3. A question is mapped to an intent such as price variance or maverick spend.
+
+Quickstart:
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install pytest sqlalchemy pydantic pydantic-settings
+pytest tests/test_agent.py -q
+```
+
+Limits: no company spend file is included. Building the warehouse is a separate step and is not required for this test.
+
+
 **AI-ready procurement analytics platform** — data infrastructure, spend products, and a semantic layer that BI tools and LLM agents share.
 
 Published repo: [github.com/cdtalley/procureiq](https://github.com/cdtalley/procureiq)
