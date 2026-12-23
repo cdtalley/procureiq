@@ -6,7 +6,9 @@
 2. **Semantic product layer** (`semantic/views.sql`) — governed cubes & metrics  
 3. **Data products API** (`api/`) — FastAPI with API-key auth & structured logs  
 4. **Decision UI** (`dashboard/`) — Streamlit executive analytics product  
-5. **AI agent** (`agent/`) — LangGraph (or deterministic router) over **semantic views only**
+5. **AI agent** (`agent/`) — LangGraph (or deterministic router) over **semantic views only**  
+
+Optional parallel path: `src/` + `run_all.py` builds a DuckDB lakehouse (should-cost, anomaly/risk, YAML semantic config) for portable warehouse demos without Postgres.
 
 ## Design principles
 

@@ -2,13 +2,15 @@
 
 Short operating guides to embed ProcureIQ into weekly/monthly rhythms.
 
+Tabs below match the Streamlit product (`dashboard/app.py`): **Executive Summary**, **Category Drill-down**, **Price Variance / Leakage**, **Ask ProcureIQ**.
+
 ---
 
 ## Playbook A — Weekly compliance huddle (20 min)
 
-1. Open **Executive Trend** → note off-contract and maverick deltas MoM.
-2. Open **Spend Cube** → filter Indirect first (usually higher maverick).
-3. Export top off-contract suppliers → assign owners.
+1. Open **Executive Summary** → note maverick and rate-leakage deltas MoM.
+2. Open **Category Drill-down** → filter Indirect first (usually higher maverick).
+3. Export top off-contract / maverick suppliers → assign owners.
 4. Action standard: move next requisition to preferred catalog / contract.
 
 **Success metric:** +2–3 pts contract compliance in 2 quarters.
@@ -17,11 +19,12 @@ Short operating guides to embed ProcureIQ into weekly/monthly rhythms.
 
 ## Playbook B — Rate leakage deep dive (45 min)
 
-1. Open **Leakage & TCO** → opportunity stack.
-2. Rank suppliers by `rate_leakage`.
-3. Validate sample invoices: paid price vs contract rate card.
-4. Split root causes: system price not updated / freights rolled in / wrong UOM / true market move.
-5. Feed confirmed leakage into negotiation agenda.
+1. Open **Price Variance / Leakage** → review flagged rows (>5% variance).
+2. Cross-check **Executive Summary** TCO table for suppliers with high risk/quality add-ons.
+3. Rank suppliers by leakage amount.
+4. Validate sample invoices: paid price vs contract rate card.
+5. Split root causes: system price not updated / freights rolled in / wrong UOM / true market move.
+6. Feed confirmed leakage into negotiation agenda.
 
 **Success metric:** Recover ≥30% of positive rate leakage within 2 renewal cycles.
 
@@ -29,7 +32,7 @@ Short operating guides to embed ProcureIQ into weekly/monthly rhythms.
 
 ## Playbook B2 — PVM Finance narrative (30 min)
 
-1. Open **PVM Variance** → read enterprise price / volume / mix bridge.
+1. Open **Executive Summary** → Price–Volume–Mix (latest month) bridge.
 2. Drill top categories where `|price_effect|` dominates (commercial problem) vs volume (demand) vs mix (assortment).
 3. Align story with Finance before category operating review — same MoM spend Δ, partitioned levers.
 
@@ -39,6 +42,8 @@ Short operating guides to embed ProcureIQ into weekly/monthly rhythms.
 
 ## Playbook C — Should-cost challenge (Strategic Sourcing)
 
+Requires the optional DuckDB lakehouse path (`python run_all.py`, then `streamlit run src/dashboard/app.py`).
+
 1. Sort categories by `should_cost_gap`.
 2. Compare engineering model confidence vs spend concentration.
 3. For high gap + high confidence → RFx or redesign.
@@ -47,6 +52,8 @@ Short operating guides to embed ProcureIQ into weekly/monthly rhythms.
 ---
 
 ## Playbook D — Supplier risk review
+
+Requires the optional DuckDB lakehouse path (`python run_all.py`).
 
 1. Scatter: risk score vs spend.
 2. Prioritize **High risk + High spend**.
@@ -60,6 +67,6 @@ Before opening an analytics ticket, try **Ask ProcureIQ**:
 
 - “What is contract compliance?”
 - “Where is rate leakage highest?”
-- “Which suppliers are high risk?”
+- “Which suppliers have the highest TCO?”
 
 If the semantic answer isn’t enough, escalate with the SQL the tool already generated — cuts analyst back-and-forth.
