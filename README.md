@@ -1,6 +1,6 @@
 # ProcureIQ
 
-ProcureIQ is a procurement analytics platform that turns purchase and invoice spend into governed decision products—spend cubes, price leakage, total cost of ownership (TCO), price–volume–mix (PVM), and maverick spend. Procurement and finance teams often get conflicting numbers from dashboards and ad-hoc queries; here a PostgreSQL star schema feeds semantic SQL views that both BI tools and an NL→SQL agent must use, so metrics stay one definition. ETL seeds synthetic ERP-style facts, applies those views and data-quality gates, FastAPI exposes the products, Streamlit serves the executive UI, and a LangGraph or deterministic router maps questions to intents and returns the SQL it ran.
+ProcureIQ is a procurement analytics platform that turns purchase and invoice spend into governed decision products: spend cubes, price leakage, total cost of ownership (TCO), price–volume–mix (PVM), and maverick spend. Procurement and finance teams often get conflicting numbers from dashboards and ad-hoc queries. A PostgreSQL star schema feeds semantic SQL views that both BI tools and an NL→SQL agent must use, so metrics stay one definition. ETL seeds synthetic ERP-style facts and applies those views with data-quality gates. FastAPI exposes the products, Streamlit serves the executive UI, and a LangGraph or deterministic router maps questions to intents and returns the SQL it ran.
 
 **AI-ready procurement analytics platform** — data infrastructure, spend products, and a semantic layer that BI tools and LLM agents share.
 
