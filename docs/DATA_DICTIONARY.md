@@ -1,5 +1,9 @@
 # Data Dictionary (consumer-facing)
 
+Primary product path (Postgres / FastAPI) uses `dim_supplier`, `dim_category`, `dim_contract`, `fact_spend`, and `semantic.v_*` views — see `docs/ARCHITECTURE.md` and `semantic/views.sql`.
+
+Fields below describe the optional DuckDB lakehouse path (`src/`, `python run_all.py`).
+
 ## Core entities
 
 | Field | Definition |

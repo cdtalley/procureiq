@@ -1,33 +1,12 @@
 # ProcureIQ
 
-## In plain language
-
-This is a procurement-analytics layout: spend views, a check that questions stay on those views, and a router for a few intents. The tests check the router and the guard that blocks raw fact tables. They do not report savings.
-
-Who it is for: reviewers of Drake Talley's analytics-engineering structure.
-
-How it works:
-
-1. Spend facts would land in a warehouse.
-2. Semantic views are the only tables the agent may read.
-3. A question is mapped to an intent such as price variance or maverick spend.
-
-Quickstart:
-
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install pytest sqlalchemy pydantic pydantic-settings
-pytest tests/test_agent.py -q
-```
-
-Limits: no company spend file is included. Building the warehouse is a separate step and is not required for this test.
-
+ProcureIQ is a procurement analytics platform that turns purchase and invoice spend into governed decision products: spend cubes, price leakage, total cost of ownership (TCO), price–volume–mix (PVM), and maverick spend. Procurement and finance teams often get conflicting numbers from dashboards and ad-hoc queries. A PostgreSQL star schema feeds semantic SQL views that both BI tools and an NL→SQL agent must use, so metrics stay one definition. ETL seeds synthetic ERP-style facts and applies those views with data-quality gates. FastAPI exposes the products, Streamlit serves the executive UI, and a LangGraph or deterministic router maps questions to intents and returns the SQL it ran.
 
 **AI-ready procurement analytics platform** — data infrastructure, spend products, and a semantic layer that BI tools and LLM agents share.
 
 Published repo: [github.com/cdtalley/procureiq](https://github.com/cdtalley/procureiq)
 
-Covers spend cubes, price leakage, total cost of ownership (TCO), price-volume-mix (PVM) analysis, finance-aligned reporting, offshore-ready ETL contracts, and an AI-ready semantic layer. All data is synthetic.
+Covers spend cubes, price leakage, total cost of ownership (TCO), price-volume-mix (PVM) analysis, finance-aligned reporting, offshore-ready ETL contracts, and an AI-ready semantic layer. All data is synthetic; no company spend file is included.
 
 ```
 Synthetic ERP extracts
@@ -35,7 +14,7 @@ Synthetic ERP extracts
  PostgreSQL star schema (supplier · category · contract · spend)
         ↓  semantic/* SQL views  ←── single contract
         ├──────────────────────────┤
-   FastAPI / Power BI twin      LangGraph agent (NL → SQL)
+   FastAPI data products        LangGraph agent (NL → SQL)
         ↓
    Streamlit decision product
 ```
@@ -86,7 +65,7 @@ docker compose exec api python -m etl.seed
 ```bash
 cp .env.example .env
 python -m venv .venv
-.\.venv\Scripts\activate          # Windows
+source .venv/bin/activate          # Windows: .\.venv\Scripts\activate
 pip install -r requirements.txt
 
 docker compose up -d db           # Postgres only
@@ -108,6 +87,7 @@ api/                 FastAPI app, SQLAlchemy models, auth, logging
 semantic/            SQL views (the BI ↔ AI contract) + apply helper
 agent/               LangGraph / deterministic NL→SQL over semantic views
 dashboard/           Streamlit product UI
+src/                 optional DuckDB lakehouse path (generate → marts → ML)
 docker-compose.yml   Postgres + API + dashboard
 docs/                Architecture and design narrative
 ```
@@ -131,6 +111,7 @@ Seed defaults: **50** suppliers · **10** categories · **220** contracts · **5
 |---|---|---|
 | GET | `/health` | Liveness |
 | GET | `/metrics/executive` | KPI cards |
+| GET | `/analytics/executive-monthly` | Direct/Indirect + leakage trends |
 | GET | `/analytics/spend-cube` | Cube rows |
 | GET | `/analytics/price-variance` | Leakage |
 | GET | `/analytics/pvm` | Price/volume/mix |
@@ -176,3 +157,5 @@ If a metric is not in the semantic layer, neither BI nor AI can invent it. That 
 ```bash
 pytest -q
 ```
+
+CI runs the intent-router and semantic-guard tests in `tests/test_agent.py` (no warehouse build required). Mart smoke tests in `tests/test_marts.py` need the optional DuckDB path (`python run_all.py`) first.

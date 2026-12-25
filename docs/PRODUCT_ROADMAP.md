@@ -15,13 +15,13 @@ Acting as analytics product owner for Procurement.
 |---|---|---|
 | Executive spend pulse | CPO / Finance | One version of Direct/Indirect spend |
 | Compliance & maverick | Category leads | Target off-contract behavior |
-| Leakage & should-cost | Strategic Sourcing | Negotiation pipeline $ |
-| Supplier risk | Supplier Mgmt | Concentration + performance risk |
-| Semantic Q&A | Power users | Self-serve without SQL |
+| Leakage & TCO | Strategic Sourcing | Negotiation pipeline $ |
+| Semantic Q&A (LangGraph / deterministic) | Power users | Self-serve against semantic views only |
+| Should-cost & supplier risk (optional DuckDB path) | Sourcing / Supplier Mgmt | Gap and concentration signals |
 
 ## Next (v1.5 — 90 days)
 
-- Power BI / Fabric semantic model twin of `semantic_layer.yaml`
+- Power BI / Fabric semantic model twin of Postgres `semantic.v_*` views
 - Contract expiry early-warning mart
 - Savings waterfall tied to initiative IDs (Finance-approved baseline)
 - Buyer scorecards (PO price adherence)
@@ -29,7 +29,7 @@ Acting as analytics product owner for Procurement.
 
 ## Later (v2 — 6–12 months)
 
-- LLM agents with tool access to semantic metrics only (no free-SQL)
+- Richer LLM tool-calling over the same semantic metrics (still no free-SQL on raw facts)
 - Invoice OCR → category classification ML
 - Should-cost refresh from commodity indices
 - Near-real-time PO price checks at requisition
